@@ -1,0 +1,10 @@
+
+package com.bank.enterprise.repository;
+
+import com.bank.enterprise.entity.Department;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface DepartmentRepository extends JpaRepository<Department, Long> {
+
+
+}
