@@ -1,0 +1,92 @@
+
+<div class="page-container">
+
+  <h1>Internal Requests Management</h1>
+
+  <button (click)="showForm = !showForm">Add Request</button>
+
+  <div *ngIf="showForm" class="form-container">
+
+    <h2>{{ isEditing ? 'Edit Request' : 'Add New Request' }}</h2>
+
+    <label>Title</label>
+    <input type="text" [(ngModel)]="request.title">
+
+    <label>Description</label>
+    <textarea [(ngModel)]="request.description"></textarea>
+
+    <label>Priority</label>
+    <select [(ngModel)]="request.priority">
+      <option value="">Select Priority</option>
+      <option value="LOW">LOW</option>
+      <option value="MEDIUM">MEDIUM</option>
+      <option value="HIGH">HIGH</option>
+    </select>
+
+    <label>Requester ID</label>
+    <input type="number" [(ngModel)]="request.requesterId">
+
+    <label>Department ID</label>
+    <input type="number" [(ngModel)]="request.departmentId">
+
+    <button (click)="saveRequest()">Save</button>
+    <button (click)="cancelForm()">Cancel</button>
+
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Description</th>
+        <th>Request Date</th>
+        <th>Status</th>
+        <th>Priority</th>
+        <th>Requester</th>
+        <th>Department</th>
+        <th>Approver</th>
+        <th>Decision Comment</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let item of requests">
+        <td>{{ item.requestId }}</td>
+        <td>{{ item.title }}</td>
+        <td>{{ item.description }}</td>
+        <td>{{ item.requestDate }}</td>
+        <td>{{ item.status }}</td>
+        <td>{{ item.priority }}</td>
+        <td>{{ item.requesterName || item.requesterId }}</td>
+        <td>{{ item.departmentName || item.departmentId }}</td>
+        <td>{{ item.approverName || '-' }}</td>
+        <td>{{ item.decisionComment || '-' }}</td>
+
+        <td>
+          <button
+            *ngIf="item.status === 'PENDING'"
+            (click)="editRequest(item)">
+            Edit
+          </button>
+
+          <button (click)="deleteRequest(item.requestId)">Delete</button>
+
+          <button
+            *ngIf="item.status === 'PENDING'"
+            (click)="approveRequest(item)">
+            Approve
+          </button>
+
+          <button
+            *ngIf="item.status === 'PENDING'"
+            (click)="rejectRequest(item)">
+            Reject
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>

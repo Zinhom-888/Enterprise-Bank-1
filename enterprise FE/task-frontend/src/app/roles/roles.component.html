@@ -1,0 +1,45 @@
+<div class="page-container">
+
+  <h1>Roles Management</h1>
+
+  <button (click)="showForm = !showForm">Add Role</button>
+
+  <div *ngIf="showForm" class="form-container">
+
+    <h2>{{ isEditing ? 'Edit Role' : 'Add New Role' }}</h2>
+
+    <label>Role Name</label>
+    <input type="text" [(ngModel)]="role.name">
+
+    <label>Description</label>
+    <textarea [(ngModel)]="role.description"></textarea>
+
+    <button (click)="saveRole()">Save</button>
+    <button (click)="cancelForm()">Cancel</button>
+
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Description</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let item of roles">
+        <td>{{ item.roleId }}</td>
+        <td>{{ item.name }}</td>
+        <td>{{ item.description }}</td>
+        <td>
+          <button (click)="editRole(item)">Edit</button>
+          <button (click)="deleteRole(item.roleId)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>

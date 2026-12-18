@@ -1,0 +1,69 @@
+<div class="page-container">
+
+  <h1>Tasks Management</h1>
+
+  <button (click)="showForm = !showForm">Add Task</button>
+
+  <div *ngIf="showForm" class="form-container">
+
+    <h2>{{ isEditing ? 'Edit Task' : 'Add New Task' }}</h2>
+
+    <label>Title</label>
+    <input type="text" [(ngModel)]="task.title">
+
+    <label>Description</label>
+    <textarea [(ngModel)]="task.description"></textarea>
+
+    <label>Status</label>
+    <select [(ngModel)]="task.status">
+      <option value="PENDING">PENDING</option>
+      <option value="IN_PROGRESS">IN_PROGRESS</option>
+      <option value="COMPLETED">COMPLETED</option>
+    </select>
+
+    <label>Due Date</label>
+    <input type="date" [(ngModel)]="task.dueDate">
+
+    <label>Request ID</label>
+    <input type="number" [(ngModel)]="task.requestId">
+
+    <label>Assigned Employee ID</label>
+    <input type="number" [(ngModel)]="task.assignedToId">
+
+    <button (click)="saveTask()">Save</button>
+    <button (click)="cancelForm()">Cancel</button>
+
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Description</th>
+        <th>Status</th>
+        <th>Due Date</th>
+        <th>Request ID</th>
+        <th>Assigned Employee ID</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let item of tasks">
+        <td>{{ item.taskId }}</td>
+        <td>{{ item.title }}</td>
+        <td>{{ item.description }}</td>
+        <td>{{ item.status }}</td>
+        <td>{{ item.dueDate }}</td>
+        <td>{{ item.requestId }}</td>
+        <td>{{ item.assignedToId }}</td>
+        <td>
+          <button (click)="editTask(item)">Edit</button>
+          <button (click)="deleteTask(item.taskId)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>

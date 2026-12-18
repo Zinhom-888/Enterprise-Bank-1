@@ -1,0 +1,45 @@
+<div class="page-container">
+
+  <h1>Job Positions Management</h1>
+
+  <button (click)="showForm = !showForm">Add Job Position</button>
+
+  <div *ngIf="showForm" class="form-container">
+
+    <h2>{{ isEditing ? 'Edit Job Position' : 'Add New Job Position' }}</h2>
+
+    <label>Title</label>
+    <input type="text" [(ngModel)]="jobPosition.title">
+
+    <label>Description</label>
+    <textarea [(ngModel)]="jobPosition.description"></textarea>
+
+    <button (click)="saveJobPosition()">Save</button>
+    <button (click)="cancelForm()">Cancel</button>
+
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Description</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let position of jobPositions">
+        <td>{{ position.jobPositionId }}</td>
+        <td>{{ position.title }}</td>
+        <td>{{ position.description }}</td>
+        <td>
+          <button (click)="editJobPosition(position)">Edit</button>
+          <button (click)="deleteJobPosition(position.jobPositionId)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
